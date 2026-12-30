@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALPHA DRIVE ONE 影片庫</title>
+  <link rel="icon" type="image/png" href="https://github.com/ald1a1mem.png">
+  <link rel="apple-touch-icon" href="https://github.com/ald1a1mem.png">
+  <style>
+    :root {
+      --bg-color: #FFFFFF;
+      --main-title-color: #965454;
+      --theme-color: #9FB5C3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: #333333;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 16px 20px;
+    }
+
+    header h1 {
+      color: var(--main-title-color);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      margin-bottom: 18px;
+    }
+
+    .tabs-container {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      border: 1px solid #F0F0F0;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #666666;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #F7F7F7;
+    }
+
+    .tab-btn.active {
+      background-color: var(--theme-color);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .tags-wrapper {
+      max-width: 960px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      border: 1.5px solid #E5E5E5;
+      background: #FFFFFF;
+      color: #666666;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn:hover {
+      border-color: var(--theme-color);
+      color: var(--theme-color);
+    }
+
+    .tag-btn.active {
+      background-color: var(--theme-color);
+      border-color: var(--theme-color);
+      color: #FFFFFF;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .playlist-box {
+      background: #FFFFFF;
+      border: 2px solid var(--theme-color);
+      border-radius: 20px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.25s ease;
+    }
+
+    .playlist-title {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--theme-color);
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+      transition: color 0.25s ease;
+    }
+
+    .video-row {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-behavior: smooth;
+    }
+
+    .video-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .video-row::-webkit-scrollbar-track {
+      background: #F3F3F3;
+      border-radius: 999px;
+    }
+
+    .video-row::-webkit-scrollbar-thumb {
+      background: var(--theme-color);
+      border-radius: 999px;
+    }
+
+    .video-card {
+      flex: 0 0 215px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--theme-color);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .thumb-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #F5F5F5;
+      overflow: hidden;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .video-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--theme-color);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.25s ease;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--theme-color);
+      border: 1px solid var(--theme-color);
+      padding: 1px 7px;
+      border-radius: 999px;
+      line-height: 1.4;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .video-date {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--theme-color);
+      opacity: 0.85;
+      transition: color 0.25s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: #999999;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #999999;
+      letter-spacing: 0.04em;
+      z-index: 50;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.45rem;
+      }
+      .tab-btn {
+        padding: 7px 13px;
+        font-size: 0.88rem;
+      }
+      .video-card {
+        flex: 0 0 185px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ALPHA DRIVE ONE 影片庫</h1>
+  </header>
+
+  <div class="tabs-wrapper">
+    <div class="tabs-container" id="tabsContainer"></div>
+  </div>
+
+  <div class="tags-wrapper" id="tagsContainer"></div>
+
+  <main id="playlistContainer"></main>
+
+  <footer>@ald1.a1mem</footer>
+
+  <script>
+    var TABS = [
+      { id: "stage",  label: "🎤舞台",   color: "#9FB5C3" },
+      { id: "fancam", label: "🎥直拍",   color: "#CEC9E5" },
+      { id: "video",  label: "📺節目",   color: "#B59E8C" },
+      { id: "YT",     label: "🟥官方YT", color: "#DF9F97" }
+    ];
+
+    var ALL_TAGS = ["ALD1", "俊抒", "ARNO", "LEO", "虔佑", "相沅", "鑫隆", "安信", "相炫"];
+
+    var VIDEOS = [
+      {
+        tab: "stage",
+        playlist: "MBC",
+        title: "2026 MAMA AWARDS Diamond Hour + Raw Flame + BORN DIRE",
+        youtubeId: "TKwLRxhesnQ",
+        date: "2026.11/20",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "fancam",
+        playlist: "BOYS II PLANET",
+        title: "HOLA SOLAR",
+        youtubeId: "jMcyzhyIkpw",
+        date: "2025.06/13",
+        tags: ["虔佑"]
+      },
+      {
+        tab: "YT",
+        playlist: "MV",
+        title: "FREAK ALARM",
+        youtubeId: "P8VVnopM610",
+        date: "2026.01/12",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "MV",
+        title: "OMG!",
+        youtubeId: "cBfYIb1w1iw",
+        date: "2026.05/26",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "MV",
+        title: "BORN DIRE",
+        youtubeId: "g9Q58A_k-HU",
+        date: "2026.08/24",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "MV",
+        title: "Talk to me",
+        youtubeId: "BM_8ArZiD7k",
+        date: "2026.10/26",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled 預告",
+        youtubeId: "KMCD3I6PqfU",
+        date: "2025.12/14",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Behind the DRIVE - 幕後花絮",
+        title: "The birth of ALPHA DRIVE ONE 🎉",
+        youtubeId: "PMpcdBeKpc4",
+        date: "2025.09/28",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "ONE DREAM FOREVER",
+        title: "ONE DREAM FOREVER 預告",
+        youtubeId: "e8YhLk4RbME",
+        date: "2025.10/15",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "DRIVE TO - Vlog",
+        title: "RIVE TO SEOUL",
+        youtubeId: "C-u2u8SW8Sk",
+        date: "2026.04/25",
+        tags: ["ALD1", "ARNO","鑫隆","安信"]
+      },
+      {
+        tab: "YT",
+        playlist: "練習室",
+        title: "2026 MAMA AWARDS Diamond Hour + Raw Flame + BORN DIRE 4K",
+        youtubeId: "esGPumlvBE0",
+        date: "2026.11/22",
+        tags: ["ALD1"]
+      },
+     {
+        tab: "YT",
+        playlist: "練習室",
+        title: "2026 MMA FREAK ALARM + BORN DIRE 4K",
+        youtubeId: "e2NSX1SfDJ4",
+        date: "2026.11/15",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_01 2025 MAMA AWARDS、VCR 拍攝、彩排",
+        youtubeId: "TC6G1Mcp-_I",
+        date: "2025.12/17",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_02 收拾行李前往 2025 MAMA AWARDS",
+        youtubeId: "KMaGWSBtLoA",
+        date: "2026.01/01",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_03 2025 MAMA AWARDS 練習、舞台",
+        youtubeId: "AOPAx58qCo4",
+        date: "2026.01/05",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_04 MMA 2025 練習、舞台",
+        youtubeId: "raYvopk9rxU",
+        date: "2026.01/10",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_05 DON’T LXXK UP 拍攝",
+        youtubeId: "1k-ygAaMwmc",
+        date: "2026.01/18",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_06 香港 Madame FIGARO、Magazine 拍攝",
+        youtubeId: "uA19W_-oxPA",
+        date: "2026.02/01",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_07 出道首周感想",
+        youtubeId: "qb2mHj18Po0",
+        date: "2026.02/06",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_08 Debut Show THE FIRST ALARM 排練",
+        youtubeId: "2kLm313lplA",
+        date: "2026.02/25",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_09 Debut Show 練習、舞台",
+        youtubeId: "3JVKGMtP3SQ",
+        date: "2026.02/28",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_10 Debut Showcase",
+        youtubeId: "lqU4g7bdGUg",
+        date: "2026.03/07",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_11 FREAK ALARM 未公開片段",
+        youtubeId: "5YgyloZK4a4",
+        date: "2026.03/10",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_12 DAZED KOREA x Miu Miu 雜誌拍攝、Manifeste 快閃",
+        youtubeId: "uz5y1GtzNTI",
+        date: "2026.03/15",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_13 EUPHORIA 出道首周",
+        youtubeId: "jD4nEBz8x4M",
+        date: "2026.03/31",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_14 雜誌拍攝",
+        youtubeId: "reCRbHmJ3L4",
+        date: "2026.04/06",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_15 TEUMSAE RAMYUN 廣告拍攝",
+        youtubeId: "9yGYgS2bR3g",
+        date: "2026.04/07",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_16 Allure x MONTBLANC 拍攝、驚人的星期四、THAT’S A NO NO Challenge",
+        youtubeId: "udo7szVfwuU",
+        date: "2026.04/15",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_17 開盲盒、MS. GEE COLLECTION 2026 F/W、中文錄音",
+        youtubeId: "cNjA8oyA7Jg",
+        date: "2026.05/15",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_18 北京宣傳、Thank You Challenge",
+        youtubeId: "ebCK8EY2b4I",
+        date: "2026.05/25",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_19 KCON JAPAN 2026 練習、第一二天",
+        youtubeId: "FliIZc0CM7k",
+        date: "2026.06/02",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_20 W 拍攝、奶油熊、李茂珍服務",
+        youtubeId: "NQ3hEaP-7W4",
+        date: "2026.06/17",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_21 No School Tomorrow 夾克、OMG! MV 拍攝",
+        youtubeId: "B3pao2eH5z0",
+        date: "2026.06/19",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_22 我們第一個大學校慶",
+        youtubeId: "k0ZCeCrN-6c",
+        date: "2026.06/22",
+        tags: ["ALD1"]
+      },
+      {
+        tab: "YT",
+        playlist: "Untitled",
+        title: "Untitled_23 你好曼谷、DOUBLE LOVERS 廣告拍攝",
+        youtubeId: "yXTPedMs2cM",
+        date: "2026.07/05",
+        tags: ["ALD1"]
+      },
+
+    ];
+
+    var currentTab = TABS[0].id;
+    var selectedTags = [];
+
+    function parseDateValue(dateStr) {
+      return Number(String(dateStr).replace(/\D/g, "")) || 0;
+    }
+
+    function applyThemeColor() {
+      var tabObj = TABS[0];
+      for (var i = 0; i < TABS.length; i++) {
+        if (TABS[i].id === currentTab) {
+          tabObj = TABS[i];
+          break;
+        }
+      }
+      document.documentElement.style.setProperty("--theme-color", tabObj.color);
+    }
+
+    function renderTabs() {
+      var container = document.getElementById("tabsContainer");
+      container.innerHTML = "";
+      TABS.forEach(function(tab) {
+        var btn = document.createElement("button");
+        btn.className = "tab-btn" + (tab.id === currentTab ? " active" : "");
+        btn.textContent = tab.label;
+        btn.onclick = function() {
+          currentTab = tab.id;
+          applyThemeColor();
+          renderTabs();
+          renderPlaylists();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderTags() {
+      var container = document.getElementById("tagsContainer");
+      container.innerHTML = "";
+      ALL_TAGS.forEach(function(tag) {
+        var isSelected = selectedTags.indexOf(tag) !== -1;
+        var btn = document.createElement("button");
+        btn.className = "tag-btn" + (isSelected ? " active" : "");
+        btn.textContent = tag;
+        btn.onclick = function() {
+          var idx = selectedTags.indexOf(tag);
+          if (idx !== -1) {
+            selectedTags.splice(idx, 1);
+          } else {
+            selectedTags.push(tag);
+          }
+          renderTags();
+          renderPlaylists();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPlaylists() {
+      var container = document.getElementById("playlistContainer");
+      container.innerHTML = "";
+
+      var filtered = VIDEOS.filter(function(video) {
+        if (video.tab !== currentTab) return false;
+        if (selectedTags.length === 0) return true;
+        return video.tags.some(function(t) {
+          return selectedTags.indexOf(t) !== -1;
+        });
+      });
+
+      if (filtered.length === 0) {
+        var emptyDiv = document.createElement("div");
+        emptyDiv.className = "empty-state";
+        emptyDiv.textContent = "目前沒有符合此標籤條件的影片";
+        container.appendChild(emptyDiv);
+        return;
+      }
+
+      var playlistOrder = [];
+      var groups = {};
+      filtered.forEach(function(video) {
+        if (!groups[video.playlist]) {
+          groups[video.playlist] = [];
+          playlistOrder.push(video.playlist);
+        }
+        groups[video.playlist].push(video);
+      });
+
+      playlistOrder.forEach(function(playlistName) {
+        var videosInPlaylist = groups[playlistName];
+        videosInPlaylist.sort(function(a, b) {
+          return parseDateValue(b.date) - parseDateValue(a.date);
+        });
+
+        var box = document.createElement("section");
+        box.className = "playlist-box";
+
+        var title = document.createElement("h2");
+        title.className = "playlist-title";
+        title.textContent = playlistName;
+        box.appendChild(title);
+
+        var row = document.createElement("div");
+        row.className = "video-row";
+
+        videosInPlaylist.forEach(function(video) {
+          var card = document.createElement("a");
+          card.className = "video-card";
+          card.href = "https://www.youtube.com/watch?v=" + video.youtubeId;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+
+          var thumbBox = document.createElement("div");
+          thumbBox.className = "thumb-box";
+          var img = document.createElement("img");
+          img.src = "https://img.youtube.com/vi/" + video.youtubeId + "/hqdefault.jpg";
+          img.alt = video.title;
+          img.loading = "lazy";
+          thumbBox.appendChild(img);
+
+          var cardBody = document.createElement("div");
+          cardBody.className = "card-body";
+
+          var vTitle = document.createElement("div");
+          vTitle.className = "video-title";
+          vTitle.textContent = video.title;
+
+          var cardTags = document.createElement("div");
+          cardTags.className = "card-tags";
+          video.tags.forEach(function(t) {
+            var span = document.createElement("span");
+            span.className = "card-tag";
+            span.textContent = t;
+            cardTags.appendChild(span);
+          });
+
+          var vDate = document.createElement("div");
+          vDate.className = "video-date";
+          vDate.textContent = video.date;
+
+          cardBody.appendChild(vTitle);
+          cardBody.appendChild(cardTags);
+          cardBody.appendChild(vDate);
+
+          card.appendChild(thumbBox);
+          card.appendChild(cardBody);
+          row.appendChild(card);
+        });
+
+        box.appendChild(row);
+        container.appendChild(box);
+      });
+    }
+
+    applyThemeColor();
+    renderTabs();
+    renderTags();
+    renderPlaylists();
+  </script>
+</body>
+</html>
